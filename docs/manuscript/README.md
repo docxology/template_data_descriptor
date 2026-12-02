@@ -28,22 +28,24 @@ existing output tree. Install Git, uv, Pandoc, XeLaTeX, and the
 PDF and Beamer dependencies in the pinned template's
 [setup guide](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/guides/startup-and-setup.md).
 
-Run these steps from the standalone checkout root. They preserve the incoming
-output snapshot elsewhere so validation sees only newly generated artifacts.
+Run these steps from the standalone checkout root. Python 3.14 keeps the
+previously locked plotting versions for publication. The steps preserve the
+incoming output snapshot elsewhere so validation sees only newly generated
+artifacts.
 
 ```bash
 descriptor_checkout="$(pwd -P)"
 build_workspace="$(mktemp -d)"
 mv output "$build_workspace/previous-output"
-uv sync --locked --extra dev
-uv run --locked python scripts/generate_figures.py
-uv run --locked python scripts/generate_release_artifacts.py
+uv sync --locked --python 3.14 --extra dev
+uv run --locked --python 3.14 python scripts/generate_figures.py
+uv run --locked --python 3.14 python scripts/generate_release_artifacts.py
 
 template_checkout="$build_workspace/template"
 git clone https://github.com/docxology/template.git "$template_checkout"
 git -C "$template_checkout" checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
 cd "$template_checkout"
-uv sync --locked
+uv sync --locked --python 3.14
 mkdir -p projects/working
 ln -s "$descriptor_checkout" projects/working/template_data_descriptor
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/template_data_descriptor

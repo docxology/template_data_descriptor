@@ -66,7 +66,8 @@ def compute_file_digest(path: Path) -> str:
     Returns:
         The digest as a ``sha256:``-prefixed lowercase hex string.
     """
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as handle:
+        digest = hashlib.file_digest(handle, "sha256").hexdigest()
     return f"sha256:{digest}"
 
 

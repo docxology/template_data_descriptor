@@ -8,7 +8,8 @@
 
 ## Set up and test
 
-Install uv and use Python 3.11 or newer. From the standalone repository root:
+Install uv and use Python 3.11 or newer. The CI workflow defines a test
+matrix for Python 3.14 and 3.15. From the standalone repository root:
 
 ```bash
 uv sync --locked --extra dev
@@ -32,9 +33,13 @@ row-count negative controls, and both artifact-generation scripts.
 
 ## Generate and verify outputs
 
+Use Python 3.14 to keep the previously locked plotting versions when
+regenerating publication inputs for the
+[pinned renderer](manuscript/README.md#render-and-validate).
+
 ```bash
-uv run --locked python scripts/generate_figures.py
-uv run --locked python scripts/generate_release_artifacts.py
+uv run --locked --python 3.14 python scripts/generate_figures.py
+uv run --locked --python 3.14 python scripts/generate_release_artifacts.py
 ```
 
 The figure producer regenerates the embedded PNGs in
