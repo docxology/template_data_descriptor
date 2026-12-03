@@ -3,6 +3,7 @@
 - [Set up and test](#set-up-and-test)
 - [Inputs and configuration](#inputs-and-configuration)
 - [Generate and verify outputs](#generate-and-verify-outputs)
+- [Verify a descriptor offline](verification.md)
 - [Manuscript and render instructions](manuscript/README.md)
 - [Adapt the exemplar to a dataset](forking.md)
 
@@ -50,10 +51,5 @@ writes `descriptor_report.json`, `field_constraints.json`, and
 with `--descriptor` and destination with `--output-dir`.
 
 Inspect the report's `valid` field and findings. The release producer can
-write a report for an invalid descriptor. Verify the fixture bytes separately
-by inspecting the checksum-verification figure or calling
-`verify_descriptor_files(descriptor, descriptor_path.parent)`. Its row
-readers support CSV, JSON arrays or objects containing a `rows`, `data`, or
-`records` list, and newline-delimited JSON. These checks compare hashes
-and row counts. Field constraint validation checks the declarations in
-the descriptor. The release manifest contains metadata and checksums.
+write a report for an invalid descriptor. Use the [offline verification example](verification.md) to check descriptor
+validity, on-disk checksums, and row counts with a single exit status.
