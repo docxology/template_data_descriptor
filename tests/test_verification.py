@@ -74,6 +74,12 @@ class TestCountCsvRows:
         target.write_text('id,note\n1,"line one\nline two"\n2,ok\n', encoding="utf-8")
         assert count_csv_rows(target) == 2
 
+    def test_json_lines_preserves_unicode_line_separator_in_string(self, tmp_path: Path) -> None:
+        target = tmp_path / "unicode.jsonl"
+        record = json.dumps({"name": "before\u2028after"}, ensure_ascii=False)
+        target.write_text(record + "\n", encoding="utf-8")
+        assert count_jsonl_rows(target) == 1
+
     def test_counts_and_validates_json_lines(self, tmp_path: Path) -> None:
         target = tmp_path / "rows.jsonl"
         target.write_text('{"x": 1}\n\n{"x": 2}\n', encoding="utf-8")
