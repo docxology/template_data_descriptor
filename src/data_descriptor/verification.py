@@ -85,7 +85,13 @@ def count_csv_rows(path: Path) -> int:
         with path.open("r", encoding="utf-8", newline="") as handle:
             rows = csv.reader(handle)
             next(rows, None)  # header
-            return sum(1 for row in rows if any(cell.strip() for cell in row))
+            count = 0
+            for row in rows:
+                for cell in row:
+                    if cell.strip():
+                        count += 1
+                        break
+            return count
     except (OSError, UnicodeError, csv.Error) as exc:
         raise ValueError(f"invalid CSV payload: {path}") from exc
 
