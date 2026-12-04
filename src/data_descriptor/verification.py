@@ -94,11 +94,12 @@ def count_jsonl_rows(path: Path) -> int:
     """Count non-empty, independently parseable JSON Lines records."""
     count = 0
     try:
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            json.loads(line)
-            count += 1
+        with path.open(encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                json.loads(line)
+                count += 1
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"invalid JSON Lines payload: {path}") from exc
     return count

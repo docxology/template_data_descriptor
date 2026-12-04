@@ -42,7 +42,8 @@ invalid, no files are declared, or a declared file fails verification.
 The [file verifier](../src/data_descriptor/verification.py) compares SHA-256
 digests and data-row counts. It resolves file paths relative to the descriptor
 directory and supports CSV, JSON arrays, JSON objects with a `rows`, `data`,
-or `records` list, and newline-delimited JSON. The
+or `records` list, and newline-delimited JSON. Each physical JSON Lines record may contain UTF-8
+text, including Unicode line separators inside quoted strings. The
 [existing tests](../tests/test_verification.py) cover absent files and checksum
 and row-count mismatches. Use the [forking guide](forking.md) for your own
 dataset.
