@@ -1,11 +1,10 @@
-# docs/manuscript/figures - template_data_descriptor
+# manuscript/figures - template_data_descriptor
 
-Generated figures embedded in the manuscript. All five are produced
+Figure generation guide. All five figures embedded in the manuscript are produced
 deterministically (fixed inputs, `MPLBACKEND=Agg`) from
 `data/example_descriptor.json` and the fixture bytes by the thin script
-[`scripts/generate_figures.py`](../../../scripts/generate_figures.py), which delegates
-to `src/data_descriptor/rendering.py` for matplotlib rendering and to tested
-preparers in `src/data_descriptor/figures.py` and
+[`scripts/generate_figures.py`](../../scripts/generate_figures.py), which calls
+tested preparers in `src/data_descriptor/figures.py` and
 `src/data_descriptor/verification.py`.
 
 | Figure | Source preparer | Shows |
@@ -19,8 +18,11 @@ preparers in `src/data_descriptor/figures.py` and
 Regenerate with:
 
 ```bash
-uv run --locked python scripts/generate_figures.py
+uv run python projects/templates/template_data_descriptor/scripts/generate_figures.py
 ```
 
-These PNGs are committed so the manuscript renders on a fresh checkout; they are
-regenerated (not hand-edited) whenever the descriptor or fixtures change.
+The pipeline generates PNGs under `output/figures/` before rendering and records
+its descriptor/check inputs under `output/data/`. Authored manuscript sources
+remain unchanged. Regenerate outputs whenever the descriptor or fixtures change.
+The historical PNGs in this source directory are retained for reference only;
+current manuscript embeds use `../output/figures/<name>.png`.

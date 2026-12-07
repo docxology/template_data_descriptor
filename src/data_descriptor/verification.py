@@ -66,8 +66,7 @@ def compute_file_digest(path: Path) -> str:
     Returns:
         The digest as a ``sha256:``-prefixed lowercase hex string.
     """
-    with path.open("rb") as handle:
-        digest = hashlib.file_digest(handle, "sha256").hexdigest()
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
     return f"sha256:{digest}"
 
 
@@ -85,13 +84,7 @@ def count_csv_rows(path: Path) -> int:
         with path.open("r", encoding="utf-8", newline="") as handle:
             rows = csv.reader(handle)
             next(rows, None)  # header
-            count = 0
-            for row in rows:
-                for cell in row:
-                    if cell.strip():
-                        count += 1
-                        break
-            return count
+            return sum(1 for row in rows if any(cell.strip() for cell in row))
     except (OSError, UnicodeError, csv.Error) as exc:
         raise ValueError(f"invalid CSV payload: {path}") from exc
 
@@ -100,12 +93,11 @@ def count_jsonl_rows(path: Path) -> int:
     """Count non-empty, independently parseable JSON Lines records."""
     count = 0
     try:
-        with path.open(encoding="utf-8") as handle:
-            for line in handle:
-                if not line.strip():
-                    continue
-                json.loads(line)
-                count += 1
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            json.loads(line)
+            count += 1
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"invalid JSON Lines payload: {path}") from exc
     return count
