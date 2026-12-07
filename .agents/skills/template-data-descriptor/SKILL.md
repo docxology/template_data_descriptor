@@ -9,7 +9,7 @@ tags: [exemplar, data, fair, provenance]
 
 # template-data-descriptor
 
-Load this skill when working on the data descriptor exemplar.
+Load this skill when working inside `projects/templates/template_data_descriptor/`.
 
 ## When to Use
 
@@ -20,7 +20,8 @@ Load this skill when working on the data descriptor exemplar.
 ## Quick Reference
 
 ```bash
-uv run --locked --extra dev pytest --cov=src --cov-fail-under=90
+uv run pytest projects/templates/template_data_descriptor/tests --cov=projects/templates/template_data_descriptor/src --cov-fail-under=90
+uv run python scripts/pipeline/stage_01_test.py --project templates/template_data_descriptor --project-only
 ```
 
 ## Pitfalls
