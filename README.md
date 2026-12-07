@@ -1,5 +1,7 @@
 # template_data_descriptor
 
+**Publication:** template_data_descriptor — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.21298883](https://doi.org/10.5281/zenodo.21298883) · [Cite this work](CITATION.cff)
+
 A FAIR-style data descriptor exemplar for documenting a dataset's schema,
 file inventory, provenance, license, and release checks. It includes
 public synthetic CSV fixtures, a Python validation library, and a
