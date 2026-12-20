@@ -66,3 +66,41 @@ treated as a line boundary by the current reader. The
 [existing tests](../tests/test_verification.py) cover absent files and checksum
 and row-count mismatches. Use the [forking guide](forking.md) for your own
 dataset.
+
+## Read the retained 2026 reports
+
+The retained [artifact manifest][manifest] and [evidence registry][registry]
+match the report files in the [pinned Template export source][export]. The
+export establishes where these copies came from. The original command and run
+environment are unrecorded in these reports.
+
+The artifact manifest records the size and SHA-256 digest of each listed file.
+Every entry matches the pinned Template export. Use that revision to verify
+the snapshot. The frozen standalone tree and the standalone revision linked
+here both contain a different `output/figures/figure_registry.json`, so check
+standalone output bytes separately. In this manifest, `current-output-snapshot`
+and `stage_num: 0` identify a snapshot of stable output files. The snapshot
+collector sets `contract_match: true` generically,
+and the retained timestamps are blank. These fields carry no per-stage verdict
+or producer time. Template excludes the manifest itself and control reports
+such as the evidence registry, validation, diagnostics, and output statistics
+from this inventory. [Template snapshot implementation][snapshot-source]
+
+The evidence registry is a compact summary for manuscript validation.
+`fact_count`, `kind_counts`, and `source_tiers` summarize registry entries.
+`sample_facts` is a bounded list of entries, and `omitted_fact_count` counts
+entries outside that list. Numeric variants are alternate lookup forms of the
+same source value, so the counts cannot be read as counts of independent
+observations. The archived `stale` flag records the status supplied to the
+registry when it was built. `stale: false` establishes neither the current age
+of a source nor its custody. Some sample entries cite intermediates absent
+even from the pinned public export, including telemetry, a pipeline checkpoint,
+and stage snapshots. Those references preserve source paths without the
+original file contents.
+[Template evidence registry implementation][registry-source]
+
+[manifest]: https://github.com/docxology/template_data_descriptor/blob/3db638b5431a72080fe17f4e5717b78dc134d567/output/reports/artifact_manifest.json
+[registry]: https://github.com/docxology/template_data_descriptor/blob/3db638b5431a72080fe17f4e5717b78dc134d567/output/reports/evidence_registry.json
+[export]: https://github.com/docxology/template/tree/68e49f0055f188f885a92cf890f91d8133c07999/projects/templates/template_data_descriptor/output/reports
+[snapshot-source]: https://github.com/docxology/template/blob/68e49f0055f188f885a92cf890f91d8133c07999/infrastructure/core/pipeline/artifacts.py
+[registry-source]: https://github.com/docxology/template/blob/68e49f0055f188f885a92cf890f91d8133c07999/infrastructure/validation/evidence_registry.py
