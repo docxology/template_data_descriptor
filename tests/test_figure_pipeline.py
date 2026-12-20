@@ -21,6 +21,7 @@ from data_descriptor import (
     publish_descriptor_figure_run,
     render_descriptor_figures,
 )
+from data_descriptor.rendering import render_descriptor_figures as render_manuscript_figures
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_FILENAMES = {spec.filename for spec in DESCRIPTOR_FIGURE_SPECS}
@@ -61,6 +62,26 @@ def test_renderer_writes_complete_byte_deterministic_real_png_set(tmp_path: Path
     assert all(path.parent == first_root / "output" / "figures" for path in first.rendered_paths)
     assert authored.read_bytes() == b"authored figure must remain unchanged"
     assert not (second_root / "manuscript").exists()
+
+
+
+def test_manuscript_renderer_produces_the_registered_fixture_figure_set(tmp_path: Path) -> None:
+    shutil.copytree(PROJECT_ROOT / "data", tmp_path / "data")
+
+    rendered = render_manuscript_figures(tmp_path)
+
+    manuscript_figure_dir = tmp_path / "docs" / "manuscript" / "figures"
+    assert set(rendered) == {manuscript_figure_dir / filename for filename in EXPECTED_FILENAMES}
+    manuscript_figures = {path.name: path.read_bytes() for path in rendered}
+    assert all(content.startswith(b"\x89PNG\r\n\x1a\n") for content in manuscript_figures.values())
+
+    published = generate_descriptor_figure_assets(tmp_path)
+    registry_path = tmp_path / "output" / "figures" / "figure_registry.json"
+    assert registry_path in published
+    records = json.loads(registry_path.read_text(encoding="utf-8"))["figures"]
+    assert {record["filename"] for record in records} == set(manuscript_figures)
+    assert all(record["metadata"]["alt_text"].strip() for record in records)
+    assert {path.name: path.read_bytes() for path in rendered} == manuscript_figures
 
 
 def test_full_source_producer_publishes_exact_run_and_truthful_alternate_text(tmp_path: Path) -> None:
