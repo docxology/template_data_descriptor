@@ -1,36 +1,38 @@
 # Provenance {#sec:provenance}
 
-Provenance records *how the release came to be*. The descriptor’s `provenance`
-list is an ordered chain of steps, each naming the agent responsible.
+The descriptor’s `provenance` list declares an ordered chain of steps for the
+release. The synthetic example records a step name, agent and description for
+each entry. A declared step describes the workflow. A run receipt records
+what was executed.
 [@fig:provenance_flow] renders that chain via `provenance_steps()` in
 `src/data_descriptor/figures.py`.
 
-![Provenance chain: the ordered steps that produced the release, from `provenance_steps()`. Each box is a declared step; the label beneath is the responsible agent. The chain runs left to right from raw collection to the packaged, metadata-only release manifest.](../../output/figures/provenance_flow.png){#fig:provenance_flow}
+![Provenance chain: four declared steps from collection to packaging, from `provenance_steps()`. Each box names a step and its agent. The diagram represents the declaration.](../../output/figures/provenance_flow.png){#fig:provenance_flow}
 
 ## Methods: the provenance chain
 
-The provenance chain is this descriptor’s methods section — it records the
-generation and processing methodology step by step. The shipped descriptor
-declares four steps:
+The shipped descriptor records these four steps for the demonstration
+workflow.
 
 1. **collect** — a synthetic fixture generator emits the deterministic
    measurement and subject tables.
 2. **clean** — identifiers are normalized and the measurement range is bounded.
-3. **validate** — the descriptor is checked for schema, constraint, and
-   byte-level agreement; schema mismatches, constraint violations, and
-   byte-level disagreement fail the stage rather than downgrade to warnings.
-   Negative controls pin both halves of that behavior:
-   `tests/test_verification.py::TestFileVerification::test_checksum_mismatch_detected`
-   and `test_row_mismatch_detected` mutate real temp files and assert the
-   verifier reports the mismatch instead of passing.
-4. **package** — the metadata-only release manifest is emitted.
+3. **validate** — `build_descriptor_report()` reports structural errors and
+   warnings from the descriptor. Errors make the report invalid.
+   `verify_descriptor_files()` separately returns digest and row-count results
+   for the available files. The caller decides which results block release.
+   The checksum and row-count negative controls in `tests/test_verification.py`
+   exercise those outcomes with temporary data files.
+4. **package** — the report producer writes the metadata-only release manifest
+   from the descriptor. Use structural and file verification results together
+   when determining whether to release the dataset.
 
 ## Why depth matters
 
 The validator treats provenance shorter than two steps as a warning — a release
 that records only “we have the data” but not “how it was produced and checked” is
 thinner than a reusable descriptor should be. The four-step chain here pairs a
-collection origin with an explicit validation and packaging trail, which is the
-minimum a downstream reuser needs to judge whether the dataset was produced the
-way they require. For a real dataset, these steps would cite concrete tools,
-versions, and operators rather than the template’s synthetic agents.
+collection origin with declared validation and packaging steps. The structural
+check does not define a complete step schema or verify execution. For a real
+dataset, record concrete tool versions and operator identities with evidence
+of the steps that actually ran.
