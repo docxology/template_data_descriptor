@@ -9,6 +9,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+from infrastructure.core.project_paths import resolve_source_manuscript_dir
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,6 +23,13 @@ EXPECTED_FIGURES = {
     "quality_gate.png",
     "checksum_verification.png",
 }
+
+
+
+@pytest.fixture
+def manuscript_dir(tmp_path: Path) -> Path:
+    source = resolve_source_manuscript_dir(PROJECT_ROOT)
+    return Path(shutil.copytree(source, tmp_path / source.relative_to(PROJECT_ROOT)))
 
 
 def _validate_registry(registry_path: Path, manuscript_dir: Path) -> tuple[bool, list[str]]:
@@ -73,9 +81,8 @@ class TestGenerateFigures:
         assert len(written) == 5
         assert all(path.stat().st_size > 0 for path in written)
 
-    def test_full_asset_pipeline_writes_valid_output_registry(self, tmp_path: Path) -> None:
+    def test_full_asset_pipeline_writes_valid_output_registry(self, tmp_path: Path, manuscript_dir: Path) -> None:
         shutil.copytree(PROJECT_ROOT / "data", tmp_path / "data")
-        shutil.copytree(PROJECT_ROOT / "manuscript", tmp_path / "manuscript")
         module = _load_script_module()
 
         written = module.main(project_root=tmp_path)
@@ -103,7 +110,7 @@ class TestGenerateFigures:
             )
         }
         assert {record["label"]: record["metadata"]["alt_text"] for record in payload["figures"]} == expected_alt
-        ok, issues = _validate_registry(registry, tmp_path / "manuscript")
+        ok, issues = _validate_registry(registry, manuscript_dir)
         assert ok, issues
 
     def test_incomplete_render_set_cannot_publish_registry(self, tmp_path: Path) -> None:
@@ -122,16 +129,15 @@ class TestGenerateFigures:
 
         assert not (output_figures / "figure_registry.json").exists()
 
-    def test_validator_rejects_deleted_registered_figure(self, tmp_path: Path) -> None:
+    def test_validator_rejects_deleted_registered_figure(self, tmp_path: Path, manuscript_dir: Path) -> None:
         shutil.copytree(PROJECT_ROOT / "data", tmp_path / "data")
-        shutil.copytree(PROJECT_ROOT / "manuscript", tmp_path / "manuscript")
         module = _load_script_module()
         module.main(project_root=tmp_path)
         (tmp_path / "output" / "figures" / "quality_gate.png").unlink()
 
         ok, issues = _validate_registry(
             tmp_path / "output" / "figures" / "figure_registry.json",
-            tmp_path / "manuscript",
+            manuscript_dir,
         )
 
         assert not ok
