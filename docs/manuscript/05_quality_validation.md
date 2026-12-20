@@ -28,9 +28,11 @@ base directory. It reports these outcomes.
 
 - `verified`: the digest and row count both match.
 - `absent`: no file is available to verify.
-- `checksum_mismatch`: the readable file's digest differs.
+- `checksum_mismatch`: the data-row count could be read and the digest differs.
 - `row_mismatch`: the digest matches and the data-row count differs.
-- `unsupported_media`: the file's declared format or contents cannot be counted.
+- `unsupported_media`: the verifier cannot count the file's data rows. This
+  outcome takes precedence when reading the row count fails, even if the
+  digest also differs.
 - `unsafe_path`: file verification rejects the path under its file-path policy.
 
 A metadata-only release may declare files it does not distribute. For those
@@ -46,7 +48,7 @@ File verification reports its own outcomes and leaves that score unchanged.
 ## Machine-readable release manifest
 
 The release manifest records the schema fingerprint, per-file checksums and row
-counts, field constraints, provenance steps, and the readiness verdict.
+counts, field-constraint summaries, provenance steps, and the readiness verdict.
 
 `build_release_bundle_manifest()` produces this deterministic JSON-ready record
 without including the dataset bytes. The
