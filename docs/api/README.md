@@ -18,9 +18,10 @@ the command entry points. The package declares no installed console command.
   [verification guide](../verification.md) documents media types, status
   handling and the synthetic fixture.
 - `build_release_bundle_manifest(descriptor)` returns metadata for local
-  release review. `build_publication_receipt` additionally requires explicit
-  approved owner evidence bound to the payload. The
-  [forking guide](../forking.md) covers that separate publication boundary.
+  release review. `build_publication_receipt` requires an approved owner
+  attestation and compares its payload digest with the caller-supplied
+  digest. The caller computes the digest from the payload bytes. See the
+  [forking guide](../forking.md) for the publication boundary.
 
 ## Figure output and checkout scripts
 
@@ -36,10 +37,11 @@ writes to the source figure directory.
 - [`generate_figures.py`](../../scripts/generate_figures.py) calls the current
   figure asset pipeline.
 - [`generate_release_artifacts.py`](../../scripts/generate_release_artifacts.py)
-  accepts `--descriptor` and `--output-dir`. It writes the descriptor
-  report, field constraints and review manifest, then returns 0 for a valid
-  descriptor or 2 for an invalid descriptor. Run the separate file verification
-  check to compare those metadata declarations with the actual file bytes.
+  accepts `--descriptor` and `--output-dir`. After successfully writing the
+  descriptor report, field constraints and review manifest, it returns 0
+  for a valid descriptor or 2 for an invalid descriptor. Input parsing,
+  artifact construction or writes can fail before this return. Use the
+  separate file verification check to compare declarations with local files.
 
 ## Package-level exports
 
