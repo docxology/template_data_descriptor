@@ -86,10 +86,23 @@ or producer time. Template excludes the manifest itself and control reports
 such as the evidence registry, validation, diagnostics, and output statistics
 from this inventory. [Template snapshot implementation][snapshot-source]
 
-The evidence registry is a compact summary for manuscript validation.
-`fact_count`, `kind_counts`, and `source_tiers` summarize registry entries.
-`sample_facts` is a bounded list of entries, and `omitted_fact_count` counts
-entries outside that list. Numeric variants are alternate lookup forms of the
+The retained evidence registry uses the
+`template-evidence-registry-report-v1` schema. Its `schema` and
+`source_tiers` fields follow the sample in the complete JSON file.
+`fact_count`, `kind_counts`, and `source_tiers` describe the full registry.
+The compact report records the first 200 entries in the registry’s
+serialization order, without sampling each kind separately. `omitted_fact_count` counts entries outside
+that prefix. Neither the schema identifier nor the per-fact timestamps
+identify the generating invocation. The linked Git revision identifies the
+retained report bytes.
+
+For a fresh local diagnostic, the pinned producer supports
+`TEMPLATE_EVIDENCE_REGISTRY_FULL=1` to write a separate
+`evidence_registry_full.json`. That file reports facts collected from the
+inputs of the fresh run. The retained compact report supplies no values for
+the omitted historical entries.
+
+Numeric variants are alternate lookup forms of the
 same source value, so the counts cannot be read as counts of independent
 observations. The archived `stale` flag records the status supplied to the
 registry when it was built. `stale: false` establishes neither the current age
