@@ -44,7 +44,6 @@ keep template-integrity checks green (per repo README).
 ## Documentation in this tree
 
 - [`AGENTS.md`](AGENTS.md) — agent-facing layout and conventions.
-- [Python interfaces and checkout scripts](api/README.md) — package exports and data and output boundaries.
 
 ## Status
 

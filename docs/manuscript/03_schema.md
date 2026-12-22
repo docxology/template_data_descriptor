@@ -6,7 +6,7 @@ optional unit, and value constraints. [@fig:schema_overview] renders this
 dictionary directly from the descriptor via `schema_table_rows()` in
 `src/data_descriptor/figures.py`.
 
-![Field schema / data dictionary: one row per declared field, with type, nullability, unit, and a compact constraint label, from `schema_table_rows()`. Identifier fields carry regular-expression patterns; the categorical fields carry closed enumerations; the quantitative field carries a unit and numeric bounds. The table is generated from `data/example_descriptor.json` and cannot silently disagree with it.](../../output/figures/schema_overview.png){#fig:schema_overview}
+![Field schema / data dictionary: one row per declared field, with type, nullability, unit, and a compact constraint label, from `schema_table_rows()`. Identifier fields carry regular-expression patterns; the categorical fields carry closed enumerations; the quantitative field carries a unit and numeric bounds. The table is generated from `data/example_descriptor.json` and cannot silently disagree with it.](../output/figures/schema_overview.png){#fig:schema_overview}
 
 ## Field contract
 
@@ -31,10 +31,8 @@ understands:
 sha256 fingerprint over `(name, type, nullable)` triples. Reordering the fields
 leaves the fingerprint unchanged, so two descriptors with the same schema hash
 identically regardless of authoring order — the property is asserted directly in
-the test suite. The release manifest records this field-shape fingerprint.
-Units, descriptions, constraints and primary-key declarations lie outside
-the fingerprint. The manifest also records a separate digest of the whole
-descriptor.
+the test suite. The fingerprint is what lets a release manifest reference “the
+schema” by a single value that changes if and only if the field contract changes.
 
 ## Constraint validation
 
@@ -42,7 +40,4 @@ The validator flags quantitative fields that lack a unit, categorical fields tha
 lack allowed values, enumerations that are present but empty, numeric bounds where
 the minimum exceeds the maximum, and patterns declared on non-text fields. On the
 shipped descriptor none of these fire — the data dictionary above is complete, so
-the readiness score is unpenalised (see [@sec:quality]). These checks
-validate the declared metadata. Checking file digests and row counts is a
-separate step. Neither check evaluates every cell against the field metadata
-or enforces the declared relationship between the two tables.
+the readiness score is unpenalised (see [@sec:quality]).
