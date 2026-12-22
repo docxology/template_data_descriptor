@@ -23,6 +23,34 @@ the command entry points. The package declares no installed console command.
   digest. The caller computes the digest from the payload bytes. See the
   [forking guide](../forking.md) for the publication boundary.
 
+## Read the release-review reports
+
+[`generate_release_artifacts.py`](../../scripts/generate_release_artifacts.py)
+writes three JSON documents to its selected output directory. Its standard
+output contains `valid`, `readiness_score`, and an `outputs` mapping
+from each filename to its written path.
+
+| File | Contents |
+| --- | --- |
+| `descriptor_report.json` | Metadata validity, readiness score, schema fingerprint, declared field and file counts, and findings with `severity`, `code`, and `message`. |
+| `release_bundle_manifest.json` | Release-review metadata, including declared file entries, field summaries, provenance step names, and findings. It contains declarations for review. See the [verification guide](../verification.md) to check local file bytes. |
+| `field_constraints.json` | Schema fingerprint, declared field count, and the `constraints` array of field summaries. |
+
+`valid` is true when there are no error findings. The readiness score
+starts at 1, subtracts 0.25 per error and 0.10 per warning, rounds to three
+decimal places, and has a minimum of zero. A warning-only descriptor
+can be valid with a reduced score.
+
+Field summaries follow the declaration order and include mapping
+entries. Each contains `name`, `field_type`, `unit`, `has_bounds`,
+`allowed_values_count`, and `has_pattern`. The bounds flag records a
+non-null minimum or maximum, the allowed-values count counts list
+entries, and the pattern flag records a truthy declaration. For a
+malformed field list the declared `field_count` can exceed the number
+of summaries because the count includes all list entries. Consult the
+findings for metadata validation, including when an invalid descriptor
+produces its reports and exits 2.
+
 ## Figure output and checkout scripts
 
 `generate_descriptor_figure_assets(project_root)` prepares the example
