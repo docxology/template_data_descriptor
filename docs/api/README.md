@@ -58,9 +58,8 @@ descriptor and file checks, renders figures under `output/figures/`, and
 writes the figure registry and `output/data/descriptor_figure_inputs.json`.
 The [figure guide](../manuscript/figures/README.md) describes the retained
 example and the supported headless route. Use the package-root
-`render_descriptor_figures` for the current pipeline. The same-named
-function in [`data_descriptor.rendering`](../../src/data_descriptor/rendering.py)
-writes to the source figure directory.
+`render_descriptor_figures` for the current pipeline; it is the only figure
+renderer and it writes to `output/figures/`.
 
 - [`generate_figures.py`](../../scripts/generate_figures.py) calls the current
   figure asset pipeline.

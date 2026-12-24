@@ -2,11 +2,11 @@
 
 ## Regenerating the artifacts
 
-From the monorepo root, regenerate the figures and the release-review artifacts:
+From the repository root, regenerate the figures and the release-review artifacts:
 
 ```bash
-uv run python projects/templates/template_data_descriptor/scripts/generate_figures.py
-uv run python projects/templates/template_data_descriptor/scripts/generate_release_artifacts.py
+uv run python scripts/generate_figures.py
+uv run python scripts/generate_release_artifacts.py
 ```
 
 The first writes the five figures under `output/figures/`; the second writes
@@ -30,9 +30,9 @@ To adapt this template to a real dataset:
    before publishing real data, and keep the provenance chain honest — cite real
    tools, versions, and operators.
 
-Use `scripts/audit/copy_exemplar.py` from the monorepo to fork the template
-cleanly, and keep `domain_profile.yaml` and `experiment_plan.yaml` aligned with
-your dataset.
+Inside the upstream `docxology/template` monorepo, use
+`scripts/audit/copy_exemplar.py` to fork the template cleanly. Keep
+`domain_profile.yaml` and `experiment_plan.yaml` aligned with your dataset.
 
 ## Boundaries and claims
 

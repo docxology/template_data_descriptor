@@ -1,10 +1,9 @@
 # AGENTS.md — docs/ for template_data_descriptor
 
 Agent-facing notes for this documentation tree. The nearest authoritative
-contract is [`../AGENTS.md`](../AGENTS.md); monorepo-wide rules live in
-[`../../../../AGENTS.md`](../../../../AGENTS.md). Decision-memory and
-verifier-hardening rules (negative controls for verifier-like gates) follow
-the monorepo `docs/rules/memory_and_decision_records.md`.
+contract is [`../AGENTS.md`](../AGENTS.md), with repository-wide conventions
+documented in that root guide. Decision-memory and verifier-hardening rules
+(negative controls for verifier-like gates) follow the same local guidance.
 
 ## Layout
 

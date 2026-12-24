@@ -3,8 +3,8 @@
     {
       "contract_match": true,
       "path": "output/figures/checksum_verification.png",
-      "sha256": "2ced41ebc9302e7be2e33e4d90e6ba7a20b67ab18c77925a286fb7259944d1fd",
-      "size_bytes": 22834,
+      "sha256": "52a1029fa44e76e71020db3c986f2bc5b34dc955d808c4ab5842164b0a803252",
+      "size_bytes": 22735,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -12,8 +12,8 @@
     {
       "contract_match": true,
       "path": "output/figures/figure_registry.json",
-      "sha256": "7637b5245efc91c71a949c38fe5f7799aff5a4befea9a8ff1f9ad081ea93f790",
-      "size_bytes": 1305,
+      "sha256": "90d52ccc02a6177329fcb4729de6695bfb1bfee8a1a1bc5d9dbe8797087aa9ac",
+      "size_bytes": 3096,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -21,7 +21,7 @@
     {
       "contract_match": true,
       "path": "output/figures/file_inventory.png",
-      "sha256": "acf23fbd569e0a7352f8a713636a0788d1bffe0cd32f9f2a5f19f517dd0d6dee",
+      "sha256": "459b6d66b682ee020d33acaaf7c3fe3432b804515e9db751ed5044523df55c0c",
       "size_bytes": 19893,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -30,7 +30,7 @@
     {
       "contract_match": true,
       "path": "output/figures/provenance_flow.png",
-      "sha256": "dfb2961f552f29b8d383cc08b0843d21828ca9cb58d16e650d5f6c8afb877b76",
+      "sha256": "166128101aa4dfd20cf4e100139a0bdf456ac19c2a1b38978aa2e13b8306e695",
       "size_bytes": 16931,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -39,7 +39,7 @@
     {
       "contract_match": true,
       "path": "output/figures/quality_gate.png",
-      "sha256": "fe5070b3adb3839fde682596fa32675de9f21b7f2482ce48068abaf5e17adae2",
+      "sha256": "b84a337f1150c853ebb065e34185c4df6e4e7f6f7eaaf6d2d9b7e29f54f7bc11",
       "size_bytes": 24047,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -48,8 +48,8 @@
     {
       "contract_match": true,
       "path": "output/figures/schema_overview.png",
-      "sha256": "407ae952f5283a68ab847cea7102cb7ec809f50ab24bb0e648c2daba8eae27d6",
-      "size_bytes": 33600,
+      "sha256": "a2ccd1dae5380b574c684d8e982cc2fc1f342d6b285190b241260a6e55d68cc7",
+      "size_bytes": 33636,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
