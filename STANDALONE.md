@@ -10,7 +10,7 @@
 - Stable concept DOI: [10.5281/zenodo.21298883](https://doi.org/10.5281/zenodo.21298883)
 - Latest deposited version DOI: [10.5281/zenodo.21298884](https://zenodo.org/records/21298884)
 - Additional declared locations: none declared
-- Metadata source: [`manuscript/config.yaml`](manuscript/config.yaml); citation sidecars live at the project root.
+- Metadata source: [`docs/manuscript/config.yaml`](docs/manuscript/config.yaml); citation sidecars live at the project root.
 
 Additional locations are config-declared publication evidence; the central index records whether external GitHub and Zenodo checks were refreshed.
 
@@ -18,14 +18,13 @@ Additional locations are config-declared publication evidence; the central index
 
 Use this exemplar when starting a data descriptor project outside the monorepo.
 
-1. Copy with `uv run python scripts/audit/copy_exemplar.py --source templates/template_data_descriptor --dest <destination> --new-name <project_slug>`.
+1. Copy or fork this standalone repository; inside the upstream `docxology/template` checkout you can instead use `uv run python scripts/audit/copy_exemplar.py --source templates/template_data_descriptor --dest <destination> --new-name <project_slug>`.
 2. Replace `data/example_descriptor.json` with your descriptor.
 3. Add units, bounds, allowed values, and pattern constraints for every publishable field.
-4. Update `manuscript/config.yaml` and `domain_profile.yaml`.
-5. Prepare the declared SDK and own `dev` environment using the
-   [shared standalone boundary](https://github.com/docxology/template/blob/main/projects/README.md#run-surface),
-   then run `.venv/bin/python -I -m pytest tests/ --cov=src --cov-fail-under=90`
-   from the fork root after adapting imports. Descriptor fixtures remain
-   demonstrations, not empirical scientific evidence.
+4. Update `docs/manuscript/config.yaml` and `domain_profile.yaml`.
+5. Prepare the own `dev` environment with `uv sync --locked --extra dev`, then run
+   `uv run --locked --extra dev pytest -q --cov=src --cov-fail-under=90` from the
+   fork root after adapting imports. Descriptor fixtures remain demonstrations,
+   not empirical scientific evidence.
 
 Do not copy generated `output/`, local virtual environments, or cache folders.

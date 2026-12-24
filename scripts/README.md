@@ -4,8 +4,7 @@ Thin orchestrators. All computation is delegated to `src/data_descriptor/`;
 these scripts only select the project root, call typed producer APIs, serialize
 already-tested objects where applicable, and print output paths.
 
-Use the monorepo pipeline scripts from the repository root for normal
-test/render stages. Two project-local scripts are provided:
+Use the project-local scripts from the repository root. Two project-local scripts are provided:
 
 `generate_figures.py` delegates to `generate_descriptor_figure_assets()`, which
 renders the five manuscript figures into `output/figures/` from
@@ -14,7 +13,7 @@ the exact run under `output/figures/` (schema overview, file inventory,
 provenance flow, quality gate, checksum verification):
 
 ```bash
-uv run python projects/templates/template_data_descriptor/scripts/generate_figures.py
+uv run python scripts/generate_figures.py
 ```
 
 `generate_release_artifacts.py` creates deterministic descriptor-review artifacts
@@ -22,7 +21,7 @@ under `output/reports/`: descriptor readiness report, metadata-only release
 bundle manifest, and field-constraint summary:
 
 ```bash
-uv run python projects/templates/template_data_descriptor/scripts/generate_release_artifacts.py
+uv run python scripts/generate_release_artifacts.py
 ```
 
 `generate_release_artifacts.py` exits 2 when the required domain report is invalid. It retains every

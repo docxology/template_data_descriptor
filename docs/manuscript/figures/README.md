@@ -18,7 +18,7 @@ tested preparers in `src/data_descriptor/figures.py` and
 Regenerate with:
 
 ```bash
-uv run python projects/templates/template_data_descriptor/scripts/generate_figures.py
+uv run python scripts/generate_figures.py
 ```
 
 The pipeline generates PNGs under `output/figures/` before rendering and records

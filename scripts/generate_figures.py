@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(PROJECT_ROOT / "src"), str(PROJECT_ROOT.parents[2])]
+sys.path[:0] = [str(PROJECT_ROOT / "src")]
 
 import data_descriptor as dd  # noqa: E402
 

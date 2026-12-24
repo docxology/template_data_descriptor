@@ -20,8 +20,8 @@ Load this skill when working inside `projects/templates/template_data_descriptor
 ## Quick Reference
 
 ```bash
-uv run pytest projects/templates/template_data_descriptor/tests --cov=projects/templates/template_data_descriptor/src --cov-fail-under=90
-uv run python scripts/pipeline/stage_01_test.py --project templates/template_data_descriptor --project-only
+uv run --locked --extra dev pytest -q --cov=src --cov-fail-under=90
+uv run python scripts/generate_figures.py
 ```
 
 ## Pitfalls

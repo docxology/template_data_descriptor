@@ -16,7 +16,7 @@ the source project.
    [experiment plan](../experiment_plan.yaml) to match. Replace the exemplar's
    publication identifiers with your project's own recorded identifiers.
 3. Review the fixture-specific tests and adapt their expected records and
-   negative controls. Use the [validation and regeneration commands](README.md)
+   negative controls. Use the [validation and regeneration commands](../README.md#tests)
    to build new evidence and the [manuscript guide](manuscript/README.md) to
    build the publication outputs.
 
