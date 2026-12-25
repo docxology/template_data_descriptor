@@ -10,6 +10,6 @@ the descriptor, the fixture data, or the tested preparer, then regenerate:
 uv run python scripts/generate_figures.py
 ```
 
-Keep the generated output figure set and the embedding `![...](../output/figures/<name>.png){#fig:<name>}`
+Keep the generated output figure set and the embedding `![Schema overview](../../../output/figures/schema_overview.png){#fig:schema_overview}`
 blocks in the manuscript in sync: a figure with no prose embed does not render,
 and an embed with no file breaks the cross-link and drift gates.

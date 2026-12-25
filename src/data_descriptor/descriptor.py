@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -64,20 +65,16 @@ def _field_entries(descriptor: dict[str, Any]) -> list[Any]:
 
 
 def descriptor_fingerprint(descriptor: dict[str, Any]) -> str:
-    """Return a stable fingerprint of the field schema."""
+    """Return a stable fingerprint of the full field contract and primary key."""
     fields = _field_entries(descriptor)
-    normalized: list[dict[str, str | bool]] = [
-        {
-            "name": str(field.get("name", "")),
-            "type": str(field.get("type", "")),
-            "nullable": bool(field.get("nullable", False)),
-        }
-        for field in fields
-        if isinstance(field, dict)
-    ]
-    normalized.sort(key=lambda item: str(item["name"]))
-    payload = json.dumps(normalized, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    normalized: list[dict[str, Any]] = [dict(field) for field in fields if isinstance(field, dict)]
+    normalized.sort(key=lambda item: str(item.get("name", "")))
+    payload = {
+        "fields": normalized,
+        "primary_key": descriptor.get("primary_key", []),
+    }
+    serialized = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
 
 
 def validate_descriptor(descriptor: dict[str, Any]) -> tuple[DescriptorFinding, ...]:
@@ -266,6 +263,8 @@ def _check_fields(descriptor: dict[str, Any], findings: list[DescriptorFinding])
         for key in _REQUIRED_FIELD_KEYS:
             if key not in field:
                 findings.append(DescriptorFinding("error", "missing_field_key", f"field entry missing {key}"))
+        if "nullable" in field and not isinstance(field.get("nullable"), bool):
+            findings.append(DescriptorFinding("error", "bad_nullable", f"{field.get('name', '')} nullable must be a boolean"))
         name = str(field.get("name", ""))
         if name in names:
             findings.append(DescriptorFinding("error", "duplicate_field", f"duplicate field name: {name}"))
@@ -328,12 +327,20 @@ def _check_numeric_bounds(
     if field_type not in _QUANTITATIVE_TYPES:
         findings.append(DescriptorFinding("warning", "bounds_on_non_numeric_field", f"{name} has non-numeric bounds"))
         return
-    if lower is not None and not isinstance(lower, int | float):
+    if lower is not None and not _is_numeric_bound(lower):
         findings.append(DescriptorFinding("error", "bad_numeric_bound", f"{name} minimum must be numeric"))
-    if upper is not None and not isinstance(upper, int | float):
+    if upper is not None and not _is_numeric_bound(upper):
         findings.append(DescriptorFinding("error", "bad_numeric_bound", f"{name} maximum must be numeric"))
-    if isinstance(lower, int | float) and isinstance(upper, int | float) and lower > upper:
+    if _is_numeric_bound(lower) and _is_numeric_bound(upper) and lower > upper:
         findings.append(DescriptorFinding("error", "invalid_numeric_range", f"{name} minimum exceeds maximum"))
+
+
+def _is_numeric_bound(value: Any) -> bool:
+    return (
+        isinstance(value, int | float)
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+    )
 
 
 def _release_file_entry(item: dict[str, Any]) -> dict[str, Any]:

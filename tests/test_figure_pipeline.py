@@ -118,6 +118,19 @@ def test_full_source_producer_publishes_exact_run_and_truthful_alternate_text(tm
     assert "0.625" in descriptions["fig:checksum_verification"]
 
 
+def test_malformed_row_count_renders_inventory_and_quality_gate_evidence(tmp_path: Path) -> None:
+    descriptor = _load_fixture()
+    descriptor["files"][0]["rows"] = "twelve"
+    inputs = DescriptorFigureInputs(descriptor=descriptor, checks=(), readiness_score=0.75)
+
+    run = render_descriptor_figures(tmp_path, inputs=inputs)
+    specs = {spec.label: spec.alt_text for spec in run.specs}
+
+    assert {path.name for path in run.rendered_paths} == EXPECTED_FILENAMES
+    assert "fixtures/measurements.csv: 0" in specs["fig:file_inventory"]
+    assert "Supplied descriptor: 1 errors and 0 warnings" in specs["fig:quality_gate"]
+
+
 def test_empty_input_renders_without_inventing_fixture_content(tmp_path: Path) -> None:
     inputs = DescriptorFigureInputs(descriptor={}, checks=(), readiness_score=0.0)
 

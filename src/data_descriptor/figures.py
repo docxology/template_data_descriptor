@@ -293,10 +293,12 @@ def file_inventory_rows(descriptor: dict[str, Any]) -> tuple[FileInventoryRow, .
     for item in files:
         if not isinstance(item, dict):
             continue
+        raw_rows = item.get("rows", 0)
+        row_count = raw_rows if isinstance(raw_rows, int) and not isinstance(raw_rows, bool) else 0
         rows.append(
             FileInventoryRow(
                 path=str(item.get("path", "")),
-                rows=int(item.get("rows", 0) or 0),
+                rows=row_count,
                 media_type=str(item.get("media_type", "")),
             )
         )

@@ -87,6 +87,26 @@ class TestFileInventoryRows:
         rows = file_inventory_rows({"files": ["bad", {"path": "a.csv", "rows": 2, "media_type": "text/csv"}]})
         assert [row.path for row in rows] == ["a.csv"]
 
+    def test_malformed_row_counts_coerce_to_zero(self) -> None:
+        rows = file_inventory_rows(
+            {
+                "files": [
+                    {"path": "a.csv", "rows": "twelve", "media_type": "text/csv"},
+                    {"path": "b.csv", "rows": True, "media_type": "text/csv"},
+                    {"path": "c.csv", "rows": None, "media_type": "text/csv"},
+                ]
+            }
+        )
+
+        assert [row.rows for row in rows] == [0, 0, 0]
+
+    def test_malformed_row_count_still_surfaces_quality_gate_error(self) -> None:
+        descriptor = load_fixture()
+        descriptor["files"][0]["rows"] = "twelve"
+
+        assert file_inventory_rows(descriptor)[0].rows == 0
+        assert severity_counts(descriptor)["error"] >= 1
+
 
 class TestProvenanceSteps:
     """Provenance steps are ordered and indexed."""

@@ -3,7 +3,7 @@
 Figure generation guide. All five figures embedded in the manuscript are produced
 deterministically (fixed inputs, `MPLBACKEND=Agg`) from
 `data/example_descriptor.json` and the fixture bytes by the thin script
-[`scripts/generate_figures.py`](../../scripts/generate_figures.py), which calls
+[`scripts/generate_figures.py`](../../../scripts/generate_figures.py), which calls
 tested preparers in `src/data_descriptor/figures.py` and
 `src/data_descriptor/verification.py`.
 
@@ -25,4 +25,4 @@ The pipeline generates PNGs under `output/figures/` before rendering and records
 its descriptor/check inputs under `output/data/`. Authored manuscript sources
 remain unchanged. Regenerate outputs whenever the descriptor or fixtures change.
 The historical PNGs in this source directory are retained for reference only;
-current manuscript embeds use `../output/figures/<name>.png`.
+current manuscript embeds use `../../output/figures/<name>.png`.
