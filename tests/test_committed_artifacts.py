@@ -75,6 +75,18 @@ def test_committed_artifact_manifest_hashes_match_files_on_disk() -> None:
     assert _manifest_mismatches(PROJECT_ROOT, manifest) == []
 
 
+def test_committed_artifact_manifest_separates_historical_reports_and_local_regeneration() -> None:
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    entry_paths = {entry["path"] for entry in manifest["entries"]}
+    historical_paths = {entry["path"] for entry in manifest["historical"]}
+
+    assert {"output/reports/test_results.json", "output/reports/test_results.md"} <= historical_paths
+    assert entry_paths.isdisjoint(historical_paths)
+    assert manifest["provenance"]["pinned_export_commit"] == "68e49f0055f188f885a92cf890f91d8133c07999"
+    assert "output/figures/schema_overview.png" in manifest["provenance"]["locally_regenerated"]
+    assert "output/web/index.html" in manifest["provenance"]["locally_regenerated"]
+
+
 def test_manifest_checker_rejects_a_drifted_file(tmp_path: Path) -> None:
     drifted = tmp_path / "drifted.json"
     drifted.write_text("changed bytes\n", encoding="utf-8")

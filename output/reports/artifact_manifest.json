@@ -66,7 +66,7 @@
     {
       "contract_match": true,
       "path": "output/reports/descriptor_report.json",
-      "sha256": "bbec5decb71a26fe2336f235c22fbfc750e1635062d7db97be09b579a2d58936",
+      "sha256": "4159b0c0ad9257af495a476bcc6e51bf1782acd40f0ebad551f3c7f6faf95ce3",
       "size_bytes": 195,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -75,7 +75,7 @@
     {
       "contract_match": true,
       "path": "output/reports/field_constraints.json",
-      "sha256": "52f9d6b2a437c631af88b51b902b87062dcc0ed0fe5ce76e12dd78baca40901f",
+      "sha256": "d5a6521a1ced1aad16c22a08c4021c108037ac4f6171a812ae1ec0c387ce2e8e",
       "size_bytes": 1200,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -93,26 +93,8 @@
     {
       "contract_match": true,
       "path": "output/reports/release_bundle_manifest.json",
-      "sha256": "a5c473c009517970bb8d52c4edf9b8092f752120a616538006b3edd92d44a9e9",
+      "sha256": "defa9f5ff8c476ad70f880025fb7f1166bcdf3834f633fb09aa4dec2f1c0995f",
       "size_bytes": 2005,
-      "stage_name": "current-output-snapshot",
-      "stage_num": 0,
-      "timestamp": ""
-    },
-    {
-      "contract_match": true,
-      "path": "output/reports/test_results.json",
-      "sha256": "67c31386665d8cad07cfd7fdd6cf4c42ade2f83f01c8620e139c574a535adc45",
-      "size_bytes": 608,
-      "stage_name": "current-output-snapshot",
-      "stage_num": 0,
-      "timestamp": ""
-    },
-    {
-      "contract_match": true,
-      "path": "output/reports/test_results.md",
-      "sha256": "21422cfc83bd13d82615f7740492a975a5179e55513573dcaf228f2f6a427126",
-      "size_bytes": 290,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -192,8 +174,8 @@
     {
       "contract_match": true,
       "path": "output/web/_combined_manuscript.md",
-      "sha256": "b6138c8bae68f55d106a5e7034d1e3fc96b5b278801d758596e9457d195fe713",
-      "size_bytes": 16346,
+      "sha256": "2594ed0f1fd8db2774a681533e04caaa9668b2d095d24a1730e36536704a333e",
+      "size_bytes": 16389,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -210,8 +192,8 @@
     {
       "contract_match": true,
       "path": "output/web/index.html",
-      "sha256": "e4c87f67a205151ce5a7acc0efd3aaeb81730371e4fc73f87cbbbca90e660ace",
-      "size_bytes": 39181,
+      "sha256": "1b42bf8f97b91c2964f73ba8da6373825e7e71dad98bb64891c9478908a20230",
+      "size_bytes": 39224,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -237,8 +219,8 @@
     {
       "contract_match": true,
       "path": "output/web/manuscript__02_data_description.html",
-      "sha256": "e3548ad8f29dc8ec1b2e6c6aaa986cc969032fe181839d437322dbcfd1046dc9",
-      "size_bytes": 5954,
+      "sha256": "c3b2023e0f7a7834546df7f5b32d5f9ec1e39baa86caf5f957a6bbf5e2461d14",
+      "size_bytes": 5960,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -246,8 +228,8 @@
     {
       "contract_match": true,
       "path": "output/web/manuscript__03_schema.html",
-      "sha256": "8d5d8ac2062800a740d3d9f1d37888f0be88d0bcdef55117080fc96aa5c71e45",
-      "size_bytes": 7205,
+      "sha256": "613adc97461469d7deaaab746af46fd4d252db65040a80e6a4783902073ac491",
+      "size_bytes": 7208,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -255,8 +237,8 @@
     {
       "contract_match": true,
       "path": "output/web/manuscript__04_provenance.html",
-      "sha256": "5dc82c4ce5bb1657e67111e15ac881b1113578ebaca0037b8d8efb54d3d441cc",
-      "size_bytes": 6082,
+      "sha256": "7b050e3ce72458324be88ffce038c1eaf98326eb34735be0d522a4e1131087d1",
+      "size_bytes": 6085,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -264,8 +246,8 @@
     {
       "contract_match": true,
       "path": "output/web/manuscript__05_quality_validation.html",
-      "sha256": "ef45e747438641c7ac5185245e8bc1b41c597d3ab833ede059ee1b7e9c8e4d2b",
-      "size_bytes": 8470,
+      "sha256": "081f4fabc0d2c485375f0d5063ccc9376681ccd92bc2ffce3e1f41443f46bc9a",
+      "size_bytes": 8479,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
@@ -282,12 +264,46 @@
     {
       "contract_match": true,
       "path": "output/web/manuscript__99_references.html",
-      "sha256": "ac76f34cbb435e8779fa2eb578b94c51a3c94463131ddf52ff25ff9d563d7914",
-      "size_bytes": 8545,
+      "sha256": "febc65562441be129b6eb5a2cb33f0a3c69a6ecb46f070365eec94476e7cc5d6",
+      "size_bytes": 8567,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
     }
   ],
-  "issues": []
+  "historical": [
+    {
+      "path": "output/reports/test_results.json",
+      "reason": "retained historical snapshot from the pinned Template export; superseded for standalone evidence",
+      "source_commit": "68e49f0055f188f885a92cf890f91d8133c07999"
+    },
+    {
+      "path": "output/reports/test_results.md",
+      "reason": "retained historical snapshot from the pinned Template export; superseded for standalone evidence",
+      "source_commit": "68e49f0055f188f885a92cf890f91d8133c07999"
+    }
+  ],
+  "issues": [],
+  "provenance": {
+    "locally_regenerated": [
+      "output/figures/checksum_verification.png",
+      "output/figures/figure_registry.json",
+      "output/figures/file_inventory.png",
+      "output/figures/provenance_flow.png",
+      "output/figures/quality_gate.png",
+      "output/figures/schema_overview.png",
+      "output/reports/descriptor_report.json",
+      "output/reports/field_constraints.json",
+      "output/reports/release_bundle_manifest.json",
+      "output/web/_combined_manuscript.md",
+      "output/web/index.html",
+      "output/web/manuscript__02_data_description.html",
+      "output/web/manuscript__03_schema.html",
+      "output/web/manuscript__04_provenance.html",
+      "output/web/manuscript__05_quality_validation.html",
+      "output/web/manuscript__99_references.html"
+    ],
+    "pinned_export_commit": "68e49f0055f188f885a92cf890f91d8133c07999",
+    "pinned_standalone_manifest_commit": "3db638b5431a72080fe17f4e5717b78dc134d567"
+  }
 }

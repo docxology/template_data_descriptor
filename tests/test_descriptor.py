@@ -52,6 +52,29 @@ class TestReadinessReport:
 
         assert descriptor_fingerprint(descriptor) == descriptor_fingerprint(reordered)
 
+    def test_schema_fingerprint_tracks_units_constraints_and_primary_key(self) -> None:
+        descriptor = load_fixture()
+        value_index = _field_index("value")
+
+        unit_changed = load_fixture()
+        unit_changed["fields"][value_index]["unit"] = "changed_unit"
+        constraint_changed = load_fixture()
+        constraint_changed["fields"][value_index]["constraints"] = {"minimum": 0.5, "maximum": 0.9}
+        pattern_changed = load_fixture()
+        pattern_changed["fields"][_field_index("sample_id")]["constraints"]["pattern"] = "^S[0-9]{4}$"
+        allowed_values_changed = load_fixture()
+        allowed_values_changed["fields"][_field_index("group")]["constraints"]["allowed_values"] = ["control"]
+        key_changed = load_fixture()
+        key_changed["primary_key"] = ["subject_id"]
+
+        baseline = descriptor_fingerprint(descriptor)
+
+        assert descriptor_fingerprint(unit_changed) != baseline
+        assert descriptor_fingerprint(constraint_changed) != baseline
+        assert descriptor_fingerprint(pattern_changed) != baseline
+        assert descriptor_fingerprint(allowed_values_changed) != baseline
+        assert descriptor_fingerprint(key_changed) != baseline
+
 
 class TestNegativeControls:
     """Validator emits specific codes for deliberately-broken descriptors."""
@@ -103,7 +126,9 @@ class TestNegativeControls:
         assert report.valid is False
         assert report.field_count == 0
         assert report.file_count == 2
-        assert report.schema_fingerprint == descriptor_fingerprint({"fields": []})
+        assert report.schema_fingerprint == descriptor_fingerprint(
+            {"fields": [], "primary_key": descriptor.get("primary_key", [])}
+        )
         assert manifest["valid"] is False
         assert manifest["field_count"] == 0
         assert manifest["schema_fingerprint"] == report.schema_fingerprint
@@ -113,6 +138,34 @@ class TestNegativeControls:
         descriptor["files"][0]["rows"] = "twelve"
         findings = validate_descriptor(descriptor)
         assert any(finding.code == "bad_row_count" and finding.severity == "error" for finding in findings)
+
+    @pytest.mark.parametrize("nullable", ["false", 0, None], ids=["string", "integer", "null"])
+    def test_non_boolean_nullability_is_a_structural_error(self, nullable: object) -> None:
+        descriptor = load_fixture()
+        descriptor["fields"][_field_index("sample_id")]["nullable"] = nullable
+
+        findings = validate_descriptor(descriptor)
+        report = build_descriptor_report(descriptor)
+
+        assert any(finding.code == "bad_nullable" and finding.severity == "error" for finding in findings)
+        assert report.valid is False
+
+    @pytest.mark.parametrize(
+        ("lower", "upper"),
+        [(True, 1), (0, False), (float("nan"), 1), (0, float("inf"))],
+        ids=["true-minimum", "false-maximum", "nan-minimum", "infinite-maximum"],
+    )
+    def test_non_numeric_and_non_finite_bounds_are_structural_errors(
+        self, lower: object, upper: object
+    ) -> None:
+        descriptor = load_fixture()
+        descriptor["fields"][_field_index("value")]["constraints"] = {"minimum": lower, "maximum": upper}
+
+        findings = validate_descriptor(descriptor)
+        report = build_descriptor_report(descriptor)
+
+        assert any(finding.code == "bad_numeric_bound" and finding.severity == "error" for finding in findings)
+        assert report.valid is False
 
     def test_descriptor_reports_constraint_and_path_gaps(self) -> None:
         descriptor = load_fixture()

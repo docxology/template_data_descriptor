@@ -199,7 +199,7 @@ corrupts a checksum, zeroes a row count, and removes a unit). The clean
 fixture produces zero findings; the perturbed demo produces several
 errors and warnings.</p>
 <figure id="fig:quality_gate">
-<img src="figures/quality_gate.png"
+<img src="../figures/quality_gate.png"
 alt="Quality gate: validation findings by severity for the clean fixture descriptor (left, zero findings) versus a deliberately-broken demonstration copy (right)." />
 <figcaption>Quality gate: validation findings by
 severity for the clean fixture descriptor (left, zero findings) versus a
@@ -224,7 +224,7 @@ fixture: both files verify, declared and actual row counts agree, and
 each recomputed checksum matches its declaration, so the readiness score
 is unpenalised.</p>
 <figure id="fig:checksum_verification">
-<img src="figures/checksum_verification.png"
+<img src="../figures/checksum_verification.png"
 alt="Descriptor↔︎file verification: declared versus recomputed row counts and checksum agreement per file, from verify_descriptor_files() ." />
 <figcaption>Descriptor↔︎file verification: declared
 versus recomputed row counts and checksum agreement per file, from
@@ -241,7 +241,7 @@ a deterministic, JSON-ready manifest containing the schema fingerprint,
 per-file checksums and row counts, field-level unit/bounds/enumeration
 summaries, provenance steps, and the readiness verdict — carrying
 metadata and checksums, never the dataset bytes. The thin script <a
-href="../scripts/generate_release_artifacts.py"><code>scripts/generate_release_artifacts.py</code></a>
+href="../../scripts/generate_release_artifacts.py"><code>scripts/generate_release_artifacts.py</code></a>
 writes this manifest (plus the readiness report and constraint summary)
 under <code>output/reports/</code> for pre-publication review.</p>
 <h2 id="validation-evidence">Validation evidence</h2>

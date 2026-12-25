@@ -6,7 +6,7 @@ optional unit, and value constraints. [@fig:schema_overview] renders this
 dictionary directly from the descriptor via `schema_table_rows()` in
 `src/data_descriptor/figures.py`.
 
-![Field schema / data dictionary: one row per declared field, with type, nullability, unit, and a compact constraint label, from `schema_table_rows()`. Identifier fields carry regular-expression patterns; the categorical fields carry closed enumerations; the quantitative field carries a unit and numeric bounds. The table is generated from `data/example_descriptor.json` and cannot silently disagree with it.](../output/figures/schema_overview.png){#fig:schema_overview}
+![Field schema / data dictionary: one row per declared field, with type, nullability, unit, and a compact constraint label, from `schema_table_rows()`. Identifier fields carry regular-expression patterns; the categorical fields carry closed enumerations; the quantitative field carries a unit and numeric bounds. The table is generated from `data/example_descriptor.json` and cannot silently disagree with it.](../../output/figures/schema_overview.png){#fig:schema_overview}
 
 ## Field contract
 
@@ -27,12 +27,15 @@ understands:
 
 ## Schema fingerprint
 
-`descriptor_fingerprint()` reduces the field list to a stable, order-independent
-sha256 fingerprint over `(name, type, nullable)` triples. Reordering the fields
-leaves the fingerprint unchanged, so two descriptors with the same schema hash
-identically regardless of authoring order — the property is asserted directly in
-the test suite. The fingerprint is what lets a release manifest reference “the
-schema” by a single value that changes if and only if the field contract changes.
+`descriptor_fingerprint()` reduces the schema contract — every declared field
+including its name, type, nullability, unit, and constraints, plus the declared
+`primary_key` — to a stable, order-independent sha256 fingerprint. Reordering the
+fields leaves the fingerprint unchanged, so two descriptors with the same schema
+hash identically regardless of authoring order — the property is asserted
+directly in the test suite. Changing a field's unit, bounds, enumeration,
+pattern, or the primary key changes the fingerprint. The fingerprint is what lets
+a release manifest reference “the schema” by a single value that changes if and
+only if the field contract changes.
 
 ## Constraint validation
 

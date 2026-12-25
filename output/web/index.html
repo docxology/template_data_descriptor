@@ -630,9 +630,9 @@ row counts, read directly from the descriptor by
 <code>file_inventory_rows()</code> in
 <code>src/data_descriptor/figures.py</code> and plotted by the thin
 analysis script <a
-href="../scripts/generate_figures.py"><code>scripts/generate_figures.py</code></a>.</p>
+href="../../scripts/generate_figures.py"><code>scripts/generate_figures.py</code></a>.</p>
 <figure id="fig:file_inventory">
-<img src="figures/file_inventory.png"
+<img src="../figures/file_inventory.png"
 alt="Figure 1: File inventory: declared row counts per file, from file_inventory_rows() ." />
 <figcaption>Figure 1: File inventory: declared row
 counts per file, from <code>file_inventory_rows()</code>. The
@@ -667,7 +667,7 @@ this dictionary directly from the descriptor via
 <code>schema_table_rows()</code> in
 <code>src/data_descriptor/figures.py</code>.</p>
 <figure id="fig:schema_overview">
-<img src="figures/schema_overview.png"
+<img src="../figures/schema_overview.png"
 alt="Figure 2: Field schema / data dictionary: one row per declared field, with type, nullability, unit, and a compact constraint label, from schema_table_rows() ." />
 <figcaption>Figure 2: Field schema / data dictionary:
 one row per declared field, with type, nullability, unit, and a compact
@@ -729,7 +729,7 @@ href="#fig:provenance_flow">3</a> renders that chain via
 <code>provenance_steps()</code> in
 <code>src/data_descriptor/figures.py</code>.</p>
 <figure id="fig:provenance_flow">
-<img src="figures/provenance_flow.png"
+<img src="../figures/provenance_flow.png"
 alt="Figure 3: Provenance chain: the ordered steps that produced the release, from provenance_steps() ." />
 <figcaption>Figure 3: Provenance chain: the ordered
 steps that produced the release, from <code>provenance_steps()</code>.
@@ -788,7 +788,7 @@ corrupts a checksum, zeroes a row count, and removes a unit). The clean
 fixture produces zero findings; the perturbed demo produces several
 errors and warnings.</p>
 <figure id="fig:quality_gate">
-<img src="figures/quality_gate.png"
+<img src="../figures/quality_gate.png"
 alt="Figure 4: Quality gate: validation findings by severity for the clean fixture descriptor (left, zero findings) versus a deliberately-broken demonstration copy (right)." />
 <figcaption>Figure 4: Quality gate: validation
 findings by severity for the clean fixture descriptor (left, zero
@@ -815,7 +815,7 @@ reconciliation for the shipped fixture: both files verify, declared and
 actual row counts agree, and each recomputed checksum matches its
 declaration, so the readiness score is unpenalised.</p>
 <figure id="fig:checksum_verification">
-<img src="figures/checksum_verification.png"
+<img src="../figures/checksum_verification.png"
 alt="Figure 5: Descriptor↔︎file verification: declared versus recomputed row counts and checksum agreement per file, from verify_descriptor_files() ." />
 <figcaption>Figure 5: Descriptor↔︎file verification:
 declared versus recomputed row counts and checksum agreement per file,
@@ -833,7 +833,7 @@ a deterministic, JSON-ready manifest containing the schema fingerprint,
 per-file checksums and row counts, field-level unit/bounds/enumeration
 summaries, provenance steps, and the readiness verdict — carrying
 metadata and checksums, never the dataset bytes. The thin script <a
-href="../scripts/generate_release_artifacts.py"><code>scripts/generate_release_artifacts.py</code></a>
+href="../../scripts/generate_release_artifacts.py"><code>scripts/generate_release_artifacts.py</code></a>
 writes this manifest (plus the readiness report and constraint summary)
 under <code>output/reports/</code> for pre-publication review.</p>
 <h2 data-number="6.4" id="validation-evidence"><span
@@ -911,7 +911,7 @@ data-cites="frictionless2023datapackage">(<a
 href="#ref-frictionless2023datapackage"
 role="doc-biblioref">Frictionless Data 2023</a>)</span>.</p>
 <p>The bibliography lives in <a
-href="references.bib"><code>manuscript/references.bib</code></a> and is
+href="../../docs/manuscript/references.bib"><code>manuscript/references.bib</code></a> and is
 read by Pandoc during PDF render; every <code>[@key]</code> citation in
 the manuscript is resolved against that file. To validate that
 <code>references.bib</code> is syntactically clean and complete:</p>
