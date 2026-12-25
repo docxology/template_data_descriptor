@@ -264,7 +264,13 @@ def _check_fields(descriptor: dict[str, Any], findings: list[DescriptorFinding])
             if key not in field:
                 findings.append(DescriptorFinding("error", "missing_field_key", f"field entry missing {key}"))
         if "nullable" in field and not isinstance(field.get("nullable"), bool):
-            findings.append(DescriptorFinding("error", "bad_nullable", f"{field.get('name', '')} nullable must be a boolean"))
+            findings.append(
+                DescriptorFinding(
+                    "error",
+                    "bad_nullable",
+                    f"{field.get('name', '')} nullable must be a boolean",
+                )
+            )
         name = str(field.get("name", ""))
         if name in names:
             findings.append(DescriptorFinding("error", "duplicate_field", f"duplicate field name: {name}"))

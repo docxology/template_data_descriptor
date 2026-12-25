@@ -62,6 +62,8 @@ class TestReadinessReport:
         constraint_changed["fields"][value_index]["constraints"] = {"minimum": 0.5, "maximum": 0.9}
         pattern_changed = load_fixture()
         pattern_changed["fields"][_field_index("sample_id")]["constraints"]["pattern"] = "^S[0-9]{4}$"
+        allowed_values_changed = load_fixture()
+        allowed_values_changed["fields"][_field_index("group")]["constraints"]["allowed_values"] = ["control"]
         key_changed = load_fixture()
         key_changed["primary_key"] = ["subject_id"]
 
@@ -70,6 +72,7 @@ class TestReadinessReport:
         assert descriptor_fingerprint(unit_changed) != baseline
         assert descriptor_fingerprint(constraint_changed) != baseline
         assert descriptor_fingerprint(pattern_changed) != baseline
+        assert descriptor_fingerprint(allowed_values_changed) != baseline
         assert descriptor_fingerprint(key_changed) != baseline
 
 
