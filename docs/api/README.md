@@ -82,3 +82,11 @@ the following names. Use the source module for signatures and return types.
 | [`data_descriptor.figure_pipeline`](../../src/data_descriptor/figure_pipeline.py) | `DescriptorFigureInputs`, `DescriptorFigureRun`, `FigurePublisher`, `generate_descriptor_figure_assets`, `load_descriptor_figure_inputs`, `publish_descriptor_figure_run`, `render_descriptor_figures` |
 | [`data_descriptor.registry`](../../src/data_descriptor/registry.py) | `FigureRegistryError`, `build_generated_figure_registry`, `publish_generated_figures`, `write_generated_figure_registry` |
 | [`data_descriptor.verification`](../../src/data_descriptor/verification.py) | `FileVerification`, `STATUS_UNSAFE_PATH`, `STATUS_UNSUPPORTED_MEDIA`, `count_rows`, `compute_file_digest`, `count_csv_rows`, `count_jsonl_rows`, `verification_summary`, `verify_descriptor_files` |
+
+## Generated API index
+
+`docs/api/index.md` is generated from the package source under `src/` by
+`scripts/build_api_docs.py --write` (Python AST, no imports). Verify freshness
+with `python scripts/build_api_docs.py --check`; never hand-edit the generated
+index.
+

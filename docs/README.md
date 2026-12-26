@@ -48,3 +48,11 @@ README).
 
 Publication-track exemplar: `manuscript/` is complete and gate-guarded; this
 docs/ tree was added by the docs-audit pass of 2026-08-29.
+
+## Repository standard
+
+- [Documentation index](documentation-index.md) — index of standard and existing documents
+- [Repository standard](repository-standard.md) — the docxology public-repository standard
+- [Verification](verification.md) — reproducible commands and evidence
+- Guides: [getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), [versioning and releases](guides/versioning-and-releases.md)
+

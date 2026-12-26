@@ -30,3 +30,15 @@ render:
   engine: "pandoc"
   number_sections: true
   toc: true
+
+# Canonical ordered section list for the docxology public-repository standard
+# and scripts/render_manuscript.py.
+files:
+  - "00_abstract.md"
+  - "01_introduction.md"
+  - "02_data_description.md"
+  - "03_schema.md"
+  - "04_provenance.md"
+  - "05_quality_validation.md"
+  - "06_usage_notes.md"
+  - "99_references.md"
