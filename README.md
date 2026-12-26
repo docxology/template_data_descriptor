@@ -91,3 +91,7 @@ Default CI builds this template's wheel and runs focused behavioral tests. Furth
 hardening can add descriptor/schema compatibility against diverse independently collected datasets. The complete suite is opt-in;
 see the repository [CI workflow](.github/workflows/ci.yml) for commands
 and the evidence each lane establishes.
+
+## Citation
+
+Cite this exemplar using [CITATION.cff](CITATION.cff); release history is in [CHANGELOG.md](CHANGELOG.md). Documentation starts at [docs/README.md](docs/README.md), with verification in [docs/verification.md](docs/verification.md) and API notes in [docs/api/README.md](docs/api/README.md).

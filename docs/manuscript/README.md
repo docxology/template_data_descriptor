@@ -18,3 +18,9 @@ blocks such as `![Schema overview](../../output/figures/schema_overview.png){#fi
 `config.yaml` (forkable defaults in `config.yaml.example`). Every quantitative
 claim is derived from `data/example_descriptor.json` and the tested
 `src/data_descriptor/` package — the prose transcribes no volatile numbers.
+
+## Repository-standard render path
+
+`docs/manuscript/config.yaml` lists the canonical ordered section `files` for the docxology public-repository standard. Validate and render an offline Markdown/HTML edition with `python scripts/render_manuscript.py --root . --validate-only` and `python scripts/render_manuscript.py --root . --formats md,html`; rendered output and `render_manifest.json` go to `output/manuscript/` and are regenerable.
+The eight token-free sections listed in `docs/manuscript/config.yaml` render offline with `python scripts/render_manuscript.py --root . --formats md,html`; the repository manuscript README documents the FAIR descriptor paper workflow.
+
