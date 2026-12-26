@@ -98,7 +98,7 @@ def generate(root: Path, package: str | None) -> str:
             )
             if isinstance(project.get("name"), str):
                 project_name = project["name"]
-        except tomllib.TOMLDecodeError, OSError:
+        except (tomllib.TOMLDecodeError, OSError):
             pass
     files = [
         p
