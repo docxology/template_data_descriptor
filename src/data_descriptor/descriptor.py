@@ -284,11 +284,18 @@ def _check_primary_key(descriptor: dict[str, Any], findings: list[DescriptorFind
     fields = _field_entries(descriptor)
     field_names = {str(field.get("name", "")) for field in fields if isinstance(field, dict)}
     primary = descriptor.get("primary_key", [])
+    if not isinstance(primary, list):
+        findings.append(DescriptorFinding("error", "bad_primary_key", "primary_key must be a list of field names"))
+        return
     if not primary:
         findings.append(DescriptorFinding("warning", "missing_primary_key", "primary_key is recommended"))
         return
-    for key in primary:
-        if key not in field_names:
+    for index, key in enumerate(primary):
+        if not isinstance(key, str) or not key.strip():
+            findings.append(
+                DescriptorFinding("error", "bad_primary_key", f"primary_key[{index}] must be a non-blank string")
+            )
+        elif key not in field_names:
             findings.append(DescriptorFinding("error", "unknown_primary_key", f"primary key not in fields: {key}"))
 
 
