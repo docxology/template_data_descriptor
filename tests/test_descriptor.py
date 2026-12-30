@@ -133,6 +133,45 @@ class TestNegativeControls:
         assert manifest["field_count"] == 0
         assert manifest["schema_fingerprint"] == report.schema_fingerprint
 
+    @pytest.mark.parametrize("primary", [None, False, 0, 5, "", "sample_id", {}, {"sample_id": 1}])
+    def test_non_list_primary_key_is_a_single_error(self, primary: object) -> None:
+        descriptor = load_fixture()
+        descriptor["primary_key"] = primary
+
+        findings = validate_descriptor(descriptor)
+        assert [(item.severity, item.code) for item in findings] == [("error", "bad_primary_key")]
+        report = build_descriptor_report(descriptor)
+        assert not report.valid
+        assert report.findings == findings
+        manifest = build_release_bundle_manifest(descriptor)
+        assert not manifest["valid"]
+        assert manifest["findings"] == tuple(item.__dict__ for item in findings)
+
+    @pytest.mark.parametrize("entry", [None, False, 5, "", "  ", [], {"name": "sample_id"}])
+    def test_invalid_key_entry_does_not_hide_other_keys(self, entry: object) -> None:
+        descriptor = load_fixture()
+        descriptor["primary_key"] = ["sample_id", entry, "missing_id"]
+
+        findings = validate_descriptor(descriptor)
+        assert [(item.severity, item.code) for item in findings] == [
+            ("error", "bad_primary_key"),
+            ("error", "unknown_primary_key"),
+        ]
+        assert "primary_key[1]" in findings[0].message
+        assert "missing_id" in findings[1].message
+
+    def test_optional_and_composite_primary_keys(self) -> None:
+        descriptor = load_fixture()
+        descriptor["primary_key"] = ["sample_id", "subject_id"]
+        assert validate_descriptor(descriptor) == ()
+
+        descriptor.pop("primary_key")
+        missing = validate_descriptor(descriptor)
+        assert [(item.severity, item.code) for item in missing] == [("warning", "missing_primary_key")]
+        descriptor["primary_key"] = []
+        assert validate_descriptor(descriptor) == missing
+        assert build_descriptor_report(descriptor).valid
+
     def test_non_integer_rows_are_a_structural_error(self) -> None:
         descriptor = load_fixture()
         descriptor["files"][0]["rows"] = "twelve"

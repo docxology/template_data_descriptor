@@ -6,6 +6,11 @@ All notable changes to `template_data_descriptor` are documented here. The forma
 
 ## [Unreleased]
 
+### Fixed
+
+- Report malformed primary keys as validation errors in descriptor reports and
+  release manifests. Missing and empty key lists still produce a warning.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added
