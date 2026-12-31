@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""Check version consistency across pyproject, CITATION.cff, CHANGELOG, and package."""
+"""Check the package, changelog, manuscript and cited edition."""
 
 from __future__ import annotations
 
 import argparse
 import re
+import sys
 import tomllib
 from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from data_descriptor._release_identity import citation_version
 
 VERSION_PATTERN = re.compile(
     r"^(?:\d{4}\.\d{1,2}\.\d{1,2}(?:\.\d+)?|\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)$"
@@ -77,7 +83,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     cited_match = _CITATION_VERSION.search(_read(root / "CITATION.cff"))
     cited = cited_match.group(1) if cited_match else None
-    check("versioning.citation", cited == recorded, f"CITATION.cff version: {cited!r}")
+    try:
+        expected = citation_version(root, recorded or "")
+    except (KeyError, TypeError, ValueError, OSError, yaml.YAMLError) as error:
+        check("versioning.citation", False, f"Invalid publication evidence ({error})")
+    else:
+        check("versioning.citation", cited == expected, f"CITATION.cff version {cited!r}, expected {expected!r}")
     pkg_name, pkg_ver = package_version(root)
     if pkg_name is not None:
         check(
@@ -90,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
     check(
         "versioning.changelog.latest",
         newest == recorded,
-        f"newest CHANGELOG release {newest!r} vs pyproject {recorded!r}",
+        f"newest numbered CHANGELOG heading {newest!r} vs pyproject {recorded!r}",
     )
     for line in lines:
         print(line)

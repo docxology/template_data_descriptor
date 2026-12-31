@@ -13,5 +13,5 @@ validate that `references.bib` is syntactically clean and complete with:
 
 ```bash
 uv run python -m infrastructure.reference.citation.cli validate \
-    projects/templates/template_data_descriptor/docs/manuscript/references.bib --strict
+    projects/templates/template_data_descriptor/manuscript/references.bib --strict
 ```

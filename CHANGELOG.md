@@ -2,9 +2,17 @@
 
 All notable changes to `template_data_descriptor` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+[calendar versioning](docs/guides/versioning-and-releases.md) for new development.
 
 ## [Unreleased]
+
+## [2026.12.31] (planned)
+
+### Changed
+
+- Use the planned development version for the package and manuscript.
+  Check the deposited citation, CodeMeta and Zenodo records against the
+  original export before accepting their separate version.
 
 ### Fixed
 

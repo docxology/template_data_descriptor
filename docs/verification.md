@@ -172,7 +172,7 @@ original file contents.
 These additional commands verify the docxology public-repository standard surfaces:
 
 ```bash
-python scripts/check_versioning.py --root .
+uv run --locked --extra dev python scripts/check_versioning.py --root .
 python scripts/render_manuscript.py --root . --validate-only
 python scripts/build_api_docs.py --check
 python -m pytest --noconftest tests/test_repository_standard.py -q
@@ -180,7 +180,7 @@ python -m pytest --noconftest tests/test_repository_standard.py -q
 
 | Surface | Verified by |
 | --- | --- |
-| Versioning | Version 0.2.0 matches `pyproject.toml`, `src/data_descriptor/__init__.py`, `CITATION.cff`, `docs/manuscript/config.yaml`, and `CHANGELOG.md` |
+| Versioning | The package, manuscript and planned changelog heading agree on 2026.12.31. The citation and deposit records retain the published 0.1.0 identifiers. |
 | Manuscript sources | `python scripts/render_manuscript.py --root . --validate-only` — listed sections exist, are non-empty, and contain no unresolved placeholders |
 | API docs | `python scripts/build_api_docs.py --check` — `docs/api/index.md` matches generator output |
 | Repository-standard tests | `python -m pytest --noconftest tests/test_repository_standard.py -q` — required files, docs layout, README surfaces, manuscript contract, version alignment, CI workflow |
