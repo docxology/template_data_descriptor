@@ -27,9 +27,9 @@ Requirement words: **MUST** = required (checker failure if absent),
 | File | Requirement | Purpose |
 | --- | --- | --- |
 | `README.md` | MUST | Front door; MUST mention docs (`docs/`), tests, license, and citation |
-| `LICENSE` | MUST | OSI-approved license (Apache-2.0 for docxology) |
+| `LICENSE` | MUST | Declared license for this exemplar (CC BY 4.0) |
 | `CITATION.cff` | MUST | CFF 1.2.0 with `title`, `authors`, `license`, `repository-code`, `version` |
-| `CHANGELOG.md` | MUST | Keep a Changelog format; newest released heading matches the package version; keeps `Unreleased` (SHOULD) |
+| `CHANGELOG.md` | MUST | Keep a Changelog format; a numbered heading identifies the package version (section 7), with `Unreleased` (SHOULD) |
 | `AGENTS.md` | MUST | Working rules for human and AI contributors |
 | `CONTRIBUTING.md` | MUST | Development setup, contribution workflow, checks, release steps |
 | `pyproject.toml` | MUST | PEP 621 metadata declaring `[project].version` and dependencies (other stacks: equivalent manifest plus documented mapping) |
@@ -113,8 +113,11 @@ Additional rules:
 - The version MUST be consistent across:
   1. `pyproject.toml` → `[project].version`
   2. package `__version__` (`src/<package>/__init__.py`)
-  3. `CITATION.cff` → `version`
-  4. newest released `CHANGELOG.md` heading
+  3. `docs/manuscript/config.yaml` → paper and intended versions
+  4. first planned `CHANGELOG.md` heading during development or newest released heading on publication
+- The citation MUST match the package unless the [version check](../scripts/check_versioning.py)
+  verifies the prior published edition against the export and publication
+  inventory. In that case all three citation records MUST identify the deposit.
 - `CHANGELOG.md` MUST follow Keep a Changelog and SHOULD keep an `Unreleased`
   section.
 - Releases SHOULD add `docs/releases/v<version>.md` and record validation
@@ -125,8 +128,7 @@ Additional rules:
 
 ## 8. Licensing, citation, and integrity
 
-- LICENSE MUST be OSI-approved; docxology defaults to Apache-2.0 for code and
-  mixed public repositories unless a repository declares otherwise.
+- Preserve the declared [CC BY 4.0 terms](../LICENSE) for this exemplar.
 - `CITATION.cff` MUST carry accurate title, authors, repository code, license,
   and version; DOIs MUST NOT be invented.
 - `AGENTS.md` MUST prohibit secrets in tracked files, force-pushes, moving
@@ -149,13 +151,21 @@ meta-repo. Compliance with its conventions means, at minimum:
 
 ## 10. Fleet conformance workflow
 
-Run the checker against one repository or a directory of checkouts:
+Run the [repository checks](verification.md#repository-standard-checks) in
+this checkout. For the broader audit, use a prepared
+[Template checkout](https://github.com/docxology/template) that supports
+historical publication records. Run this command from its root, supplying
+the absolute path to this standalone repository.
 
 ```bash
-python scripts/check_compliance.py --root /path/to/repo
-python scripts/check_compliance.py --root /path/to/repo --json
-python scripts/check_compliance.py --fleet <repos-root>
+uv run --locked python scripts/audit/check_standalone_conformance.py \
+  --repo /path/to/template_data_descriptor --visibility public \
+  --require-calver --respect-mirror-publications --strict
 ```
+
+Use ordinary citation alignment for independent forks. The publication
+option verifies the original mirror's separate deposited edition against
+its export records. Check live GitHub workflow status separately.
 
 Discovery issues across the fleet use five severity labels in the title prefix:
 
@@ -175,5 +185,5 @@ Discovery issues across the fleet use five severity labels in the title prefix:
 - [ ] docs/manuscript/config.yaml valid; sections and references present; no placeholders
 - [ ] scripts: version check, API docs check, manuscript validate/render/check, compliance check
 - [ ] tests/ with real tests; .github/workflows CI runs tests and checks
-- [ ] Version consistent in pyproject, package, CITATION.cff, CHANGELOG.md
-- [ ] `python scripts/check_compliance.py --root .` passes all required checks
+- [ ] Package and citation identities verified under section 7
+- [ ] The repository checks and applicable Template checks pass

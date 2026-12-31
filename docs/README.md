@@ -36,9 +36,9 @@ uv run python scripts/generate_figures.py
 uv run python scripts/generate_release_artifacts.py
 ```
 
-Forks: copy `docs/manuscript/config.yaml.example` to
-`docs/manuscript/config.yaml` and keep template-integrity checks green (per repo
-README).
+Follow [the fork guide](forking.md) to adapt the live manuscript
+configuration, preserve its ordered file list and separate the publisher's
+evidence from the new project.
 
 ## Documentation in this tree
 

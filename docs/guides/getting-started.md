@@ -13,7 +13,7 @@ Python >= 3.14 and uv; run `uv sync --locked --no-build --no-install-project --e
 
 ```bash
 uv run --locked --extra dev pytest -q --cov=src --cov-fail-under=90
-python scripts/check_versioning.py --root .
+uv run --locked --extra dev python scripts/check_versioning.py --root .
 python scripts/render_manuscript.py --root . --validate-only
 ```
 

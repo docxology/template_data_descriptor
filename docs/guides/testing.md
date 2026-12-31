@@ -15,7 +15,7 @@ python scripts/build_api_docs.py --check
 ```
 
 ```bash
-python scripts/check_versioning.py --root .
+uv run --locked --extra dev python scripts/check_versioning.py --root .
 ```
 
 

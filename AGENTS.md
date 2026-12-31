@@ -21,6 +21,10 @@ uv run python scripts/generate_release_artifacts.py
 
 ## Contracts and boundaries
 
+Keep secrets out of tracked files. Never force-push, move published tags, bypass
+failing checks or hand-edit generated outputs. The [version guide](docs/guides/versioning-and-releases.md)
+distinguishes development metadata from the unchanged deposited edition.
+
 Keep scripts thin: `generate_figures.py` delegates rendering and publication to the typed `figure_pipeline.py` APIs, while `generate_release_artifacts.py` only serializes tested objects; both print paths. Business logic belongs in `src/data_descriptor/`; tests use real fixture descriptors and real temporary files (no mocks). Publication claims must stay bound to descriptor validity, schema completeness, field constraints, provenance depth, license state, byte-level checksum verification, metadata-only release manifests, and reproducibility TODO evidence — never to empirical effects in the synthetic demonstration data.
 
 Decision memory and verifier hardening follow the repository's decision-record rules: keep volatile numbers generated (not transcribed into prose), use `WHY:` comments only for surprising local choices, and pair every verifier-like gate (validation, checksum verification) with a negative control — as `demo_broken_descriptor()` and the `test_verification.py` mismatch cases do.

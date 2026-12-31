@@ -12,6 +12,8 @@ import re
 import tomllib
 from pathlib import Path
 
+from data_descriptor._release_identity import citation_version
+
 ROOT = Path(__file__).resolve().parents[1]
 
 REQUIRED_FILES = (
@@ -134,19 +136,22 @@ def test_version_consistency() -> None:
         r'^version:\s*["\']?([^"\'\s#]+)', _read("CITATION.cff"), re.MULTILINE
     )
     assert citation is not None, "CITATION.cff version missing"
-    assert citation.group(1) == version, f"CITATION.cff version != {version}"
+    expected = citation_version(ROOT, version)
+    assert citation.group(1) == expected
+    if expected != version:
+        assert expected == json.loads(_read(".zenodo.json"))["version"]
     changelog = _read("CHANGELOG.md")
     headings = [
         m.group(1)
         for m in re.finditer(r"^##\s+\[?([^\]\s]+)\]?", changelog, re.MULTILINE)
     ]
     released = [h for h in headings if h.lower() != "unreleased"]
-    assert released, "CHANGELOG has no released version heading"
+    assert released, "CHANGELOG has no numbered heading"
     assert released[0] == version, (
         f"newest CHANGELOG heading {released[:1]} != {version}"
     )
     config = _read("docs/manuscript/config.yaml")
-    assert _paper_version(config), "manuscript paper.version missing"
+    assert _paper_version(config) == version
     package_json = ROOT / "package.json"
     if package_json.is_file():
         assert (
